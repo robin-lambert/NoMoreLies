@@ -1,1 +1,16 @@
-# NoMoreLies
+# No More Lies
+
+Website of **No More Lies**, a Rage Against the Machine tribute band. French by default, English via the FR/EN switch (or `?lang=en`).
+
+Static site with no build step: open `index.html`, or serve the folder (`python3 -m http.server`) and open http://localhost:8000.
+
+## Edit
+
+- **Booking email and social links**: `CONFIG` at the top of `js/main.js`.
+- **Texts (FR and EN)**: the `I18N` dictionary in `js/main.js`. The French text in `index.html` is only the fallback shown before the script runs.
+- **Setlist**: the `<ol class="songs">` list in `index.html`.
+- **Photos**: `assets/img/` (`*-l.jpg` 2048 px, `*-m.jpg` 1280 px). Live photos from NeoMetal Fest.
+
+## Publish with GitHub Pages
+
+Repository Settings → Pages → Source: *Deploy from a branch*, branch `main`, folder `/ (root)`.
