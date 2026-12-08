@@ -4,7 +4,7 @@
 const CONFIG = {
   email: 'contact.nomoreliesratmtribute@gmail.com',
   socials: {                      // leave empty to hide a link
-    Instagram: 'https://www.instagram.com/nomoreliesratmtribute/',
+    Instagram: 'https://www.instagram.com/nomorelies_ratmtribute/',
     Facebook: '',
     YouTube: '',
   },
