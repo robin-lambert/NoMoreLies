@@ -40,7 +40,9 @@ html {
   text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
-body { line-height: 1.5; }
+/* clip (not hidden) keeps position: sticky working while preventing any sideways scroll */
+body { line-height: 1.5; overflow-x: hidden; }
+@supports (overflow-x: clip) { body { overflow-x: clip; } }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 ::selection { background: var(--red); color: #fff; }
@@ -143,7 +145,7 @@ body::after {
 .hero-title-wrap { position: relative; margin: clamp(18px, 3vh, 34px) 0 clamp(16px, 2.6vh, 28px); }
 .hero-star {
   position: absolute; left: 50%; top: 52%; z-index: 0;
-  width: clamp(220px, 34vw, 520px); height: clamp(220px, 34vw, 520px);
+  width: clamp(160px, min(34vw, 44vh), 520px); height: clamp(160px, min(34vw, 44vh), 520px);
   translate: -50% -50%;
   rotate: calc(var(--p, 0) * 40deg);
   animation: starIn 1.6s var(--ease-out) .15s both;
@@ -153,7 +155,7 @@ body::after {
 @keyframes starIn { from { transform: scale(.2) rotate(-110deg); opacity: 0; } }
 .hero-title {
   position: relative; z-index: 1;
-  font: 400 clamp(84px, 15vw, 230px)/.86 var(--display);
+  font: 400 clamp(60px, min(15vw, 19vh), 230px)/.86 var(--display);
   letter-spacing: .005em;
   text-shadow: 0 6px 40px rgba(0,0,0,.55);
 }
@@ -165,8 +167,8 @@ body::after {
 }
 @keyframes rise { from { opacity: 0; transform: translateY(.35em); filter: blur(10px); } }
 .hero-sub {
-  font: 800 clamp(22px, 2.8vw, 40px)/1.1 var(--stencil);
-  letter-spacing: .08em; text-transform: uppercase;
+  font: 800 clamp(20px, 2.8vw, 40px)/1.1 var(--stencil);
+  letter-spacing: .08em; text-transform: uppercase; text-wrap: balance;
   text-shadow: 0 2px 20px rgba(0,0,0,.7);
 }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 32px; }
@@ -189,7 +191,7 @@ body::after {
 .manifesto-sticky { display: flex; align-items: center; justify-content: center; padding: 0 var(--pad); }
 .manifesto-text {
   max-width: 1250px;
-  font: 400 clamp(42px, 6.4vw, 104px)/1.02 var(--display);
+  font: 400 clamp(30px, min(6.4vw, 8.5vh), 104px)/1.02 var(--display);
   text-transform: uppercase; letter-spacing: .005em;
 }
 .manifesto-text .word { opacity: .12; transition: opacity .35s var(--ease), color .35s; }
@@ -197,10 +199,12 @@ body::after {
 .manifesto-text .word.accent.lit { color: var(--red); }
 
 /* ---------- Scrolling bands ---------- */
-.band { position: relative; z-index: 2; overflow: hidden; padding: 16px 0 13px; rotate: -2.2deg; margin: 0 -4vw; white-space: nowrap; }
+/* The wrapper clips the tilted band so it never sticks out of the page */
+.band-wrap { position: relative; z-index: 2; overflow: hidden; padding: 3vw 0; margin: -3vw 0; }
+.band { overflow: hidden; padding: 16px 0 13px; rotate: -2.2deg; margin: 0 -4vw; white-space: nowrap; }
 .band-red { background: var(--red); color: #000; }
 .band-red .star { background: #000; }
-.band-dark { background: var(--fg); color: #000; rotate: 1.8deg; margin-top: 40px; }
+.band-dark { background: var(--fg); color: #000; rotate: 1.8deg; }
 .band-track {
   display: inline-flex; align-items: center; gap: .55em;
   font: 400 clamp(28px, 4vw, 56px)/1 var(--display); letter-spacing: .03em;
@@ -242,7 +246,7 @@ body::after {
   font: 800 clamp(16px, 1.5vw, 20px)/1 var(--stencil); letter-spacing: .14em; text-transform: uppercase;
   background: var(--red); color: #000; padding: 7px 12px 6px;
 }
-.slide-text h3 { font: 400 clamp(76px, 11vw, 176px)/.88 var(--display); text-transform: uppercase; letter-spacing: .005em; margin: 14px 0 18px; }
+.slide-text h3 { font: 400 clamp(52px, min(11vw, 15vh), 176px)/.88 var(--display); text-transform: uppercase; letter-spacing: .005em; margin: 14px 0 18px; }
 .slide-text p { font-size: clamp(17px, 1.6vw, 21px); color: #dedad3; line-height: 1.5; }
 .show-progress { position: absolute; z-index: 3; right: 28px; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; gap: 14px; }
 .show-progress i { width: 14px; height: 14px; background: rgba(255,255,255,.28); clip-path: var(--star); transition: background-color .5s, transform .5s var(--ease-out); }
@@ -266,15 +270,16 @@ body::after {
   position: relative; text-align: center; max-width: 1250px; padding: 0 24px;
   opacity: var(--t, 0); transform: translateY(calc((1 - var(--t, 0)) * 50px));
 }
-.crowd-text h2 { font: 400 clamp(48px, 7.4vw, 124px)/.95 var(--display); text-transform: uppercase; text-wrap: balance; }
+.crowd-text h2 { font: 400 clamp(34px, min(7.4vw, 10.5vh), 124px)/.95 var(--display); text-transform: uppercase; text-wrap: balance; }
 .crowd-text p { margin: 28px auto 0; max-width: 640px; font-size: clamp(17px, 1.6vw, 21px); color: #dedad3; }
 
 /* ---------- Gallery (horizontal) ---------- */
 .gallery-sticky { display: flex; flex-direction: column; justify-content: center; gap: clamp(24px, 4vh, 44px); }
 .gallery-head { padding: 0 var(--pad); }
 .gallery-head h2, .section-head h2 {
-  font: 400 clamp(56px, 8vw, 128px)/.92 var(--display); text-transform: uppercase; text-wrap: balance; margin-top: 14px;
+  font: 400 clamp(44px, 8vw, 128px)/.92 var(--display); text-transform: uppercase; text-wrap: balance; margin-top: 14px;
 }
+.gallery-head h2 { font-size: clamp(40px, min(8vw, 11vh), 128px); }
 .track { display: flex; gap: 16px; padding: 0 var(--pad); width: max-content; will-change: transform; }
 .track figure { flex: none; height: min(60vh, 620px); overflow: hidden; cursor: zoom-in; background: #111; }
 .track img { height: 100%; width: auto; transition: transform 1.2s var(--ease-out), filter .6s; filter: grayscale(.25); }
@@ -292,7 +297,7 @@ body::after {
 .songs li {
   display: flex; align-items: baseline; gap: 22px;
   padding: 20px 0 16px; border-top: 1px solid var(--line);
-  font: 400 clamp(32px, 3.6vw, 58px)/1 var(--display); text-transform: uppercase; letter-spacing: .01em;
+  font: 400 clamp(26px, 3.6vw, 58px)/1.05 var(--display); text-transform: uppercase; letter-spacing: .01em;
   transition: color .3s, padding-left .5s var(--ease-out);
 }
 .songs li span { font: 800 18px/1 var(--stencil); letter-spacing: .1em; color: var(--red); min-width: 2.2em; }
@@ -324,7 +329,7 @@ body::after {
 .booking-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.5) 30%, rgba(0,0,0,.72) 70%, #000 100%); }
 .booking { display: grid; place-items: center; }
 .booking-inner { max-width: 1100px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.booking-inner h2 { font: 400 clamp(60px, 9vw, 150px)/.9 var(--display); text-transform: uppercase; text-wrap: balance; margin-top: 16px; }
+.booking-inner h2 { font: 400 clamp(46px, min(9vw, 16vh), 150px)/.9 var(--display); text-transform: uppercase; text-wrap: balance; margin-top: 16px; }
 .booking-inner .lead { margin-top: 26px; font-size: clamp(18px, 1.8vw, 23px); color: #dedad3; max-width: 600px; }
 .email-link {
   display: inline-block; margin-top: clamp(36px, 6vh, 56px);
@@ -381,12 +386,81 @@ body::after {
   .track figure { height: 54vh; }
   .crowd-pre { top: 10%; padding: 0 24px; }
   .hero-tribute { flex-direction: column; gap: 10px; }
-  .hero-tribute img { width: 80vw; }
+  .hero-tribute img { width: min(80vw, 360px); }
+  .hero-ctas { flex-direction: column; align-items: stretch; width: min(100%, 300px); }
+  .slide-text p { font-size: 16px; }
+  .eyebrow { font-size: 14px; }
+  .songs li { gap: 16px; padding: 16px 0 12px; }
+  .perks li { font-size: 16px; }
+  .card-body { padding: 26px 22px; }
+  .card p { font-size: 16px; }
+  .crowd-text p, .booking-inner .lead { font-size: 16px; }
+  .btn-lg { padding: 16px 26px 14px; font-size: 18px; }
 }
+/* Small phones: keep logo, language switch and button on one line */
 @media (max-width: 420px) {
-  .brand { font-size: 16px; }
-  .brand .star { width: 14px; height: 14px; }
+  .nav { gap: 8px; padding: 0 16px; }
+  .brand { font-size: 16px; gap: 7px; }
+  .brand .star { width: 13px; height: 13px; }
   .nav-right { gap: 8px; }
+  .lang button { padding: 7px 7px 6px; font-size: 13px; }
+  .nav .btn-sm { padding: 8px 10px 7px; font-size: 13px; }
+}
+/* Large desktop screens: menus and paragraphs grow with the photos */
+@media (min-width: 1800px) {
+  .nav { height: 76px; }
+  .brand { font-size: 26px; }
+  .brand .star { width: 22px; height: 22px; }
+  .nav-links { gap: 36px; }
+  .nav-links a { font-size: 19px; }
+  .lang button { font-size: 17px; padding: 9px 13px 8px; }
+  .btn-sm { font-size: 18px; padding: 11px 20px 10px; }
+  .btn { font-size: 22px; padding: 18px 34px 16px; }
+  .btn-lg { font-size: 26px; padding: 22px 42px 20px; }
+  .eyebrow { font-size: 22px; }
+  .show-label { top: 112px; }
+  .role { font-size: 24px; }
+  .slide-text { width: 720px; }
+  .slide-text p, .crowd-text p, .booking-inner .lead { font-size: 25px; }
+  .crowd-text p, .booking-inner .lead { max-width: 820px; }
+  .songs li span { font-size: 22px; }
+  .card p { font-size: 21px; }
+  .perks li { font-size: 24px; }
+  .perks li::before { width: 20px; height: 20px; }
+  .section, .booking-inner { max-width: 1800px; }
+  .footer { font-size: 16px; }
+  .footer-brand { font-size: 32px; }
+  .hero-tribute img { width: 560px; }
+  .hero-tribute span { font-size: 26px; }
+  .scroll-cue { font-size: 16px; }
+}
+/* Short portrait phones: the scroll hint would sit on top of the buttons */
+@media (max-width: 760px) and (max-height: 740px) {
+  .scroll-cue { display: none; }
+  .hero-content { padding-top: 56px; }
+}
+@media (max-width: 350px) {
+  .brand .star { display: none; }
+  .brand { font-size: 15px; }
+}
+/* Phones held sideways and other short screens */
+@media (max-height: 560px) and (orientation: landscape) {
+  .hero-content { padding-top: 56px; }
+  .hero-tribute { flex-direction: row; }
+  .hero-tribute img { width: min(300px, 36vw); }
+  .hero-title-wrap { margin: 10px 0 8px; }
+  .hero-sub { font-size: 18px; }
+  .hero-ctas { margin-top: 14px; flex-direction: row; width: auto; }
+  .hero-ctas .btn { padding: 11px 20px 9px; font-size: 15px; }
+  .scroll-cue { display: none; }
+  .show-label { top: 72px; }
+  .slide-text { bottom: 7vh; width: min(560px, 60vw); }
+  .slide-text h3 { margin: 8px 0 10px; }
+  .slide-text p { font-size: 15px; line-height: 1.4; }
+  .crowd-pre { top: 18%; }
+  .crowd-text p { font-size: 15px; margin-top: 14px; }
+  .gallery-sticky { gap: 14px; padding-top: 48px; }
+  .track figure { height: 56vh; }
 }
 
 /* ---------- Reduced motion ---------- */
