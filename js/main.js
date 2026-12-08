@@ -4,9 +4,13 @@
 const CONFIG = {
   email: 'contact.nomoreliesratmtribute@gmail.com',
   socials: {                      // leave empty to hide a link
-    Instagram: '',
+    Instagram: 'https://www.instagram.com/nomoreliesratmtribute/',
     Facebook: '',
     YouTube: '',
+  },
+  photographer: {                 // credited in the footer; the name links to the url when there is one
+    name: 'Lilian Masson (@lilian.m.photo)',
+    url: 'https://www.instagram.com/lilian.m.photo/',
   },
 };
 // ------------------------------------------------------------------------
@@ -57,14 +61,14 @@ const I18N = {
     'org.p1': 'Un répertoire 100 % Rage Against the Machine',
     'org.p2': 'Chant, guitare, basse, batterie et chœurs : la formation au complet',
     'org.p3': "Fiche technique et plan de scène prêts à l'envoi",
-    'org.p4': "Pas d'ampli guitare à prévoir : la guitare passe en direct dans la façade",
     'book.eyebrow': 'Booking',
     'book.title': 'On vient jouer chez vous ?',
     'book.lead': "Écrivez-nous avec la date, le lieu et le type d'événement : on revient vers vous rapidement.",
     'book.cta': 'Écrire au groupe',
     'mail.subject': 'Demande de booking',
     'footer.tribute': 'Groupe hommage à Rage Against the Machine, non affilié au groupe original.',
-    'footer.photos': 'Photos : live au NeoMetal Fest.',
+    'footer.photosBy': 'Photos : ',
+    'footer.photosAt': ', live au NeoMetal Fest.',
     'meta.description': "No More Lies, tribute à Rage Against the Machine. Vivez l'expérience RATM en live. Booking : festivals, salles et événements privés.",
   },
   en: {
@@ -112,14 +116,14 @@ const I18N = {
     'org.p1': 'A 100% Rage Against the Machine set',
     'org.p2': 'Vocals, guitar, bass, drums and backing vocals: the full line-up',
     'org.p3': 'Tech rider and stage plot ready to send',
-    'org.p4': 'No guitar amp needed: the guitar goes straight into the PA',
     'book.eyebrow': 'Booking',
     'book.title': 'Want us on your stage?',
     'book.lead': "Email us with the date, the venue and the type of event, and we'll get back to you fast.",
     'book.cta': 'Email the band',
     'mail.subject': 'Booking request',
     'footer.tribute': 'A tribute to Rage Against the Machine, not affiliated with the original band.',
-    'footer.photos': 'Photos: live at NeoMetal Fest.',
+    'footer.photosBy': 'Photos: ',
+    'footer.photosAt': ', live at NeoMetal Fest.',
     'meta.description': 'No More Lies, a Rage Against the Machine tribute. Live the RATM experience. Booking: festivals, venues and private events.',
   },
 };
@@ -315,8 +319,16 @@ function setupContact() {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = name;
+    const icon = document.getElementById(`i-${name.toLowerCase()}`);
+    if (icon) a.insertAdjacentHTML('afterbegin', `<svg class="icon" aria-hidden="true"><use href="#i-${name.toLowerCase()}"/></svg>`);
     li.append(a); ul.append(li);
   });
+
+  const credit = $('.photo-credit');
+  credit.textContent = CONFIG.photographer.name;
+  if (CONFIG.photographer.url) {
+    credit.href = CONFIG.photographer.url; credit.target = '_blank'; credit.rel = 'noopener';
+  }
 }
 
 // The big button opens the mail app with a subject in the visitor's language
