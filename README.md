@@ -10,6 +10,8 @@ Static site with no build step: open `index.html`, or serve the folder (`python3
 - **Texts (FR and EN)**: the `I18N` dictionary in `js/main.js`. The French text in `index.html` is only the fallback shown before the script runs.
 - **Setlist**: the `<ol class="songs">` list in `index.html`.
 - **Photos**: `assets/img/` (`*-l.jpg` 2048 px, `*-m.jpg` 1280 px). Live photos from NeoMetal Fest.
+- **Logo**: `assets/img/ratm-logo.png`, the Rage Against the Machine wordmark from Wikimedia Commons (public domain, but a registered trademark), recolored white.
+- **Fonts**: Anton and Big Shoulders Stencil Display (SIL Open Font License), self-hosted in `assets/fonts/`.
 
 ## Publish with GitHub Pages
 

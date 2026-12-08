@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>No More Lies · Tribute Rage Against the Machine</title>
-  <meta name="description" content="No More Lies, tribute à Rage Against the Machine. Toute la rage, rien que la vérité. Booking : festivals, salles et événements privés.">
+  <meta name="description" content="No More Lies, tribute à Rage Against the Machine. Vivez l'expérience RATM en live. Booking : festivals, salles et événements privés.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:title" content="No More Lies · Tribute Rage Against the Machine">
-  <meta property="og:description" content="Toute la rage. Rien que la vérité. Booking : festivals, salles et événements privés.">
+  <meta property="og:description" content="Vivez l'expérience RATM en live. Booking : festivals, salles et événements privés.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/stencil-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/hero-l.jpg" imagesrcset="assets/img/hero-m.jpg 1280w, assets/img/hero-l.jpg 2048w" imagesizes="100vw">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js')</script>
@@ -18,12 +20,13 @@
 <body>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="No More Lies">NO MORE LIES</a>
+  <a class="brand" href="#top" aria-label="No More Lies"><i class="star" aria-hidden="true"></i>NO MORE LIES</a>
   <nav aria-label="Navigation">
     <ul class="nav-links">
-      <li><a href="#show" data-i18n="nav.show">Le show</a></li>
-      <li><a href="#gallery" data-i18n="nav.gallery">Galerie</a></li>
-      <li><a href="#setlist" data-i18n="nav.setlist">Répertoire</a></li>
+      <li><a href="#show" data-i18n="nav.show">Le groupe</a></li>
+      <li><a href="#guitar" data-i18n="nav.guitar">Guitare</a></li>
+      <li><a href="#gallery" data-i18n="nav.gallery">Photos</a></li>
+      <li><a href="#setlist" data-i18n="nav.setlist">Setlist</a></li>
       <li><a href="#organizers" data-i18n="nav.organizers">Organisateurs</a></li>
     </ul>
   </nav>
@@ -47,19 +50,25 @@
       <div class="hero-shade"></div>
       <div class="hero-dark"></div>
       <div class="hero-content">
-        <p class="eyebrow hero-fade" data-i18n="hero.eyebrow">Tribute Rage Against the Machine</p>
-        <h1 class="hero-title" aria-label="No More Lies">
-          <span class="line" data-split>NO MORE</span>
-          <span class="line red" data-split>LIES</span>
-        </h1>
-        <p class="hero-sub hero-fade" data-i18n="hero.sub">Toute la rage. Rien que la vérité.</p>
+        <div class="hero-tribute hero-fade">
+          <span>Tribute</span>
+          <img src="assets/img/ratm-logo.png" width="1342" height="162" alt="Rage Against the Machine">
+        </div>
+        <div class="hero-title-wrap">
+          <i class="star hero-star" aria-hidden="true"></i>
+          <h1 class="hero-title" aria-label="No More Lies">
+            <span class="line" data-split>NO MORE</span>
+            <span class="line" data-split>LIES</span>
+          </h1>
+        </div>
+        <p class="hero-sub hero-fade" data-i18n="hero.sub">Vivez l'expérience RATM en live</p>
         <div class="hero-ctas hero-fade">
           <a class="btn btn-red" href="#booking" data-i18n="hero.cta">Réserver le groupe</a>
-          <a class="btn btn-ghost" href="#show" data-i18n="hero.cta2">Découvrir le show</a>
+          <a class="btn btn-ghost" href="#show" data-i18n="hero.cta2">Voir le show</a>
         </div>
       </div>
       <div class="scroll-cue hero-fade" aria-hidden="true">
-        <span data-i18n="hero.scroll">Défiler</span>
+        <span data-i18n="hero.scroll">Descendre</span>
         <i></i>
       </div>
     </div>
@@ -68,48 +77,52 @@
   <!-- MANIFESTO -->
   <section class="manifesto scene" id="manifesto">
     <div class="manifesto-sticky">
-      <p class="manifesto-text" data-i18n-words="manifesto">Quatre musiciens. Une seule *rage.* Les hymnes de Rage Against the Machine, joués fort, joués vrai, comme si c'était la dernière fois.</p>
+      <p class="manifesto-text" data-i18n-words="manifesto">Rage Against the Machine, c'est une claque. On la rejoue à chaque concert : même son, même groove, même *colère.* Pas de demi-mesure.</p>
     </div>
   </section>
 
-  <!-- THE SHOW -->
+  <div class="band band-red" aria-hidden="true" data-band="1">
+    <div class="band-track">NO MORE LIES <i class="star"></i> RATM TRIBUTE <i class="star"></i> LIVE <i class="star"></i> NO MORE LIES <i class="star"></i> RATM TRIBUTE <i class="star"></i> LIVE <i class="star"></i> NO MORE LIES <i class="star"></i> RATM TRIBUTE <i class="star"></i> LIVE <i class="star"></i> NO MORE LIES <i class="star"></i> RATM TRIBUTE <i class="star"></i> LIVE <i class="star"></i></div>
+  </div>
+
+  <!-- THE BAND -->
   <section class="show scene" id="show" aria-labelledby="show-label">
     <div class="show-sticky">
-      <p class="eyebrow show-label" id="show-label" data-i18n="show.eyebrow">Le show</p>
+      <p class="eyebrow show-label" id="show-label" data-i18n="show.eyebrow">Le groupe</p>
 
-      <article class="slide align-right active" data-pos="30% 40%">
-        <img src="assets/img/voice-l.jpg" srcset="assets/img/voice-m.jpg 1280w, assets/img/voice-l.jpg 2048w" sizes="100vw" width="2048" height="1365" alt="La chanteuse de No More Lies au micro" data-i18n-alt="alt.voice" loading="lazy">
+      <article class="slide align-right active">
+        <img src="assets/img/voice-l.jpg" srcset="assets/img/voice-m.jpg 1280w, assets/img/voice-l.jpg 2048w" sizes="100vw" width="2048" height="1365" alt="Alexia au chant" data-i18n-alt="alt.voice" loading="lazy">
         <div class="slide-text">
-          <span class="num">01</span>
-          <h3 data-i18n="show.1.t">La voix.</h3>
-          <p data-i18n="show.1.p">Un chant qui crache le feu, ligne après ligne. Chaque couplet est un uppercut, chaque refrain un cri de ralliement.</p>
+          <span class="role" data-i18n="show.1.r">Au chant</span>
+          <h3>Alexia</h3>
+          <p data-i18n="show.1.p">Le flow, la hargne, les cris : au micro, Alexia porte chaque morceau du premier couplet au dernier refrain.</p>
         </div>
       </article>
 
       <article class="slide">
-        <img src="assets/img/riffs-l.jpg" srcset="assets/img/riffs-m.jpg 1280w, assets/img/riffs-l.jpg 2048w" sizes="100vw" width="2048" height="1365" alt="Le guitariste de No More Lies dans les faisceaux de lumière" data-i18n-alt="alt.riffs" loading="lazy">
+        <img src="assets/img/riffs-l.jpg" srcset="assets/img/riffs-m.jpg 1280w, assets/img/riffs-l.jpg 2048w" sizes="100vw" width="2048" height="1365" alt="Robin à la guitare" data-i18n-alt="alt.riffs" loading="lazy">
         <div class="slide-text">
-          <span class="num">02</span>
-          <h3 data-i18n="show.2.t">Les riffs.</h3>
-          <p data-i18n="show.2.p">Des riffs massifs, des sons de guitare impossibles, des larsens maîtrisés. Le son est là, à la note près.</p>
+          <span class="role" data-i18n="show.2.r">Guitare &amp; chœurs</span>
+          <h3>Robin</h3>
+          <p data-i18n="show.2.p">Des riffs qui cognent et des sons qui ne ressemblent même plus à une guitare : tout l'univers de Tom Morello, joué en live.</p>
         </div>
       </article>
 
       <article class="slide align-right">
-        <img src="assets/img/groove-l.jpg" srcset="assets/img/groove-m.jpg 1280w, assets/img/groove-l.jpg 2048w" sizes="100vw" width="2048" height="1365" alt="Le bassiste de No More Lies de profil" data-i18n-alt="alt.groove" loading="lazy">
+        <img src="assets/img/groove-l.jpg" srcset="assets/img/groove-m.jpg 1280w, assets/img/groove-l.jpg 2048w" sizes="100vw" width="2048" height="1365" alt="Thomas à la basse" data-i18n-alt="alt.groove" loading="lazy">
         <div class="slide-text">
-          <span class="num">03</span>
-          <h3 data-i18n="show.3.t">Le groove.</h3>
-          <p data-i18n="show.3.p">Une basse qui gronde et ne lâche rien. Le funk et le métal, soudés en un seul bloc.</p>
+          <span class="role" data-i18n="show.3.r">Basse &amp; chœurs</span>
+          <h3>Thomas</h3>
+          <p data-i18n="show.3.p">Le groove qui fait bouger la fosse. Funk, hip-hop, métal : chez Rage, tout part de la basse.</p>
         </div>
       </article>
 
       <article class="slide">
-        <img src="assets/img/drums-l.jpg" srcset="assets/img/drums-m.jpg 1280w, assets/img/drums-l.jpg 1808w" sizes="100vw" width="1808" height="1446" alt="Le batteur de No More Lies face au public" data-i18n-alt="alt.drums" loading="lazy">
+        <img src="assets/img/drums-l.jpg" srcset="assets/img/drums-m.jpg 1280w, assets/img/drums-l.jpg 1808w" sizes="100vw" width="1808" height="1446" alt="Anthony à la batterie" data-i18n-alt="alt.drums" loading="lazy">
         <div class="slide-text">
-          <span class="num">04</span>
-          <h3 data-i18n="show.4.t">La frappe.</h3>
-          <p data-i18n="show.4.p">Une batterie implacable, la colonne vertébrale du show. Quand elle accélère, toute la salle suit.</p>
+          <span class="role" data-i18n="show.4.r">Batterie</span>
+          <h3>Anthony</h3>
+          <p data-i18n="show.4.p">Une frappe lourde et carrée qui tient tout le groupe. Quand ça accélère, toute la salle suit.</p>
         </div>
       </article>
 
@@ -117,17 +130,37 @@
     </div>
   </section>
 
+  <!-- GUITAR SPOTLIGHT -->
+  <section class="spotlight" id="guitar" aria-labelledby="guitar-title">
+    <div class="spot-grid">
+      <figure class="spot-a" data-speed="-0.12">
+        <img src="assets/img/robin-1-m.jpg" srcset="assets/img/robin-1-m.jpg 853w, assets/img/robin-1-l.jpg 1365w" sizes="(max-width: 760px) 100vw, 45vw" width="853" height="1280" alt="Robin à la guitare sous les projecteurs rouges" data-i18n-alt="alt.robin1" loading="lazy">
+      </figure>
+      <div class="spot-copy">
+        <p class="eyebrow" data-reveal data-i18n="guitar.eyebrow">Gros plan sur la guitare</p>
+        <h2 id="guitar-title" data-reveal style="--d:.1s" data-i18n="guitar.title">Six cordes contre la machine</h2>
+        <p data-reveal style="--d:.2s" data-i18n="guitar.p">Riffs massifs, larsens, effets qui sonnent comme des platines de DJ : Robin s'attaque à tout l'arsenal sonore de Tom Morello. Sur scène, pas une seconde de répit.</p>
+      </div>
+      <figure class="spot-b" data-speed="0.08">
+        <img src="assets/img/robin-2-m.jpg" srcset="assets/img/robin-2-m.jpg 1280w, assets/img/robin-2-l.jpg 2048w" sizes="(max-width: 760px) 100vw, 50vw" width="1280" height="853" alt="Alexia et Robin face à face sur scène" data-i18n-alt="alt.robin2" loading="lazy">
+      </figure>
+      <figure class="spot-c" data-speed="-0.05">
+        <img src="assets/img/robin-3-m.jpg" srcset="assets/img/robin-3-m.jpg 1280w, assets/img/robin-3-l.jpg 2048w" sizes="(max-width: 760px) 100vw, 85vw" width="1280" height="853" alt="Le groupe en noir et blanc, le public au premier rang" data-i18n-alt="alt.robin3" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
   <!-- CROWD -->
   <section class="crowd scene" id="crowd">
     <div class="crowd-sticky">
-      <p class="crowd-pre" data-i18n="crowd.pre">Et puis il y a la fosse.</p>
+      <p class="crowd-pre" data-i18n="crowd.pre">Et dans la fosse ?</p>
       <div class="crowd-media">
-        <img src="assets/img/crowd-l.jpg" srcset="assets/img/crowd-m.jpg 1280w, assets/img/crowd-l.jpg 2048w" sizes="100vw" width="2048" height="1365" alt="La chanteuse face à une fosse déchaînée" data-i18n-alt="alt.crowd" loading="lazy">
+        <img src="assets/img/crowd-l.jpg" srcset="assets/img/crowd-m.jpg 1280w, assets/img/crowd-l.jpg 2048w" sizes="100vw" width="2048" height="1365" alt="Alexia face à une fosse déchaînée" data-i18n-alt="alt.crowd" loading="lazy">
       </div>
       <div class="crowd-shade"></div>
       <div class="crowd-text">
-        <h2><span data-i18n="crowd.t1">Le public ne regarde pas.</span><br><span class="red" data-i18n="crowd.t2">Il participe.</span></h2>
-        <p data-i18n="crowd.p">Pogos, poings levés, refrains hurlés en chœur. Un concert de No More Lies se vit dans la fosse autant que sur scène.</p>
+        <h2><span data-i18n="crowd.t1">Ça pogote, ça saute,</span><br><span class="red" data-i18n="crowd.t2">ça hurle les paroles.</span></h2>
+        <p data-i18n="crowd.p">Les morceaux de Rage, tout le monde les connaît par cœur. À nos concerts, le public chante, saute et pogote du début à la fin.</p>
       </div>
     </div>
   </section>
@@ -137,19 +170,16 @@
     <div class="gallery-sticky">
       <div class="gallery-head">
         <p class="eyebrow" data-i18n="gallery.eyebrow">Live au NeoMetal Fest</p>
-        <h2 id="gallery-title" data-i18n="gallery.title">Sur scène.</h2>
+        <h2 id="gallery-title" data-i18n="gallery.title">En concert</h2>
       </div>
       <div class="track">
         <figure><img src="assets/img/g01-m.jpg" data-full="assets/img/g01-l.jpg" width="1280" height="853" alt="" loading="lazy"></figure>
-        <figure><img src="assets/img/g03-m.jpg" data-full="assets/img/g03-l.jpg" width="853" height="1280" alt="" loading="lazy"></figure>
-        <figure><img src="assets/img/g04-m.jpg" data-full="assets/img/g04-l.jpg" width="1280" height="853" alt="" loading="lazy"></figure>
-        <figure><img src="assets/img/g05-m.jpg" data-full="assets/img/g05-l.jpg" width="1280" height="1024" alt="" loading="lazy"></figure>
-        <figure><img src="assets/img/g06-m.jpg" data-full="assets/img/g06-l.jpg" width="853" height="1280" alt="" loading="lazy"></figure>
-        <figure><img src="assets/img/g02-m.jpg" data-full="assets/img/g02-l.jpg" width="1280" height="853" alt="" loading="lazy"></figure>
-        <figure><img src="assets/img/g08-m.jpg" data-full="assets/img/g08-l.jpg" width="1280" height="853" alt="" loading="lazy"></figure>
-        <figure><img src="assets/img/g09-m.jpg" data-full="assets/img/g09-l.jpg" width="853" height="1280" alt="" loading="lazy"></figure>
+        <figure><img src="assets/img/g02-m.jpg" data-full="assets/img/g02-l.jpg" width="853" height="1280" alt="" loading="lazy"></figure>
+        <figure><img src="assets/img/g03-m.jpg" data-full="assets/img/g03-l.jpg" width="1280" height="853" alt="" loading="lazy"></figure>
+        <figure><img src="assets/img/g04-m.jpg" data-full="assets/img/g04-l.jpg" width="1280" height="1024" alt="" loading="lazy"></figure>
+        <figure><img src="assets/img/g05-m.jpg" data-full="assets/img/g05-l.jpg" width="853" height="1280" alt="" loading="lazy"></figure>
+        <figure><img src="assets/img/g06-m.jpg" data-full="assets/img/g06-l.jpg" width="1280" height="853" alt="" loading="lazy"></figure>
         <figure><img src="assets/img/g07-m.jpg" data-full="assets/img/g07-l.jpg" width="1280" height="853" alt="" loading="lazy"></figure>
-        <figure><img src="assets/img/g11-m.jpg" data-full="assets/img/g11-l.jpg" width="1280" height="853" alt="" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -157,76 +187,75 @@
   <!-- SETLIST -->
   <section class="section setlist" id="setlist" aria-labelledby="setlist-title">
     <div class="section-head">
-      <p class="eyebrow" data-reveal data-i18n="setlist.eyebrow">Le répertoire</p>
-      <h2 id="setlist-title" data-reveal style="--d:.1s" data-i18n="setlist.title">Les hymnes que vous attendez.</h2>
+      <p class="eyebrow" data-reveal data-i18n="setlist.eyebrow">La setlist</p>
+      <h2 id="setlist-title" data-reveal style="--d:.1s" data-i18n="setlist.title">Les classiques, à fond</h2>
     </div>
     <ol class="songs">
-      <li data-reveal><span>01</span>Killing in the Name</li>
-      <li data-reveal><span>02</span>Bulls on Parade</li>
-      <li data-reveal><span>03</span>Guerrilla Radio</li>
-      <li data-reveal><span>04</span>Testify</li>
-      <li data-reveal><span>05</span>Sleep Now in the Fire</li>
-      <li data-reveal><span>06</span>Bombtrack</li>
-      <li data-reveal><span>07</span>Know Your Enemy</li>
-      <li data-reveal><span>08</span>Wake Up</li>
+      <li data-reveal><span>01</span>Guerrilla Radio</li>
+      <li data-reveal><span>02</span>Bombtrack</li>
+      <li data-reveal><span>03</span>Bullet in the Head</li>
+      <li data-reveal><span>04</span>Bulls on Parade</li>
+      <li data-reveal><span>05</span>Calm Like a Bomb</li>
+      <li data-reveal><span>06</span>Know Your Enemy</li>
+      <li data-reveal><span>07</span>Testify</li>
+      <li data-reveal><span>08</span>Take the Power Back</li>
       <li data-reveal><span>09</span>Freedom</li>
-      <li data-reveal><span>10</span>Bullet in the Head</li>
-      <li data-reveal><span>11</span>Calm Like a Bomb</li>
-      <li data-reveal><span>12</span>People of the Sun</li>
+      <li data-reveal><span>10</span>Killing in the Name</li>
+      <li data-reveal><span>11</span>Wake Up</li>
     </ol>
-    <p class="songs-more" data-reveal data-i18n="setlist.more">… et bien d'autres.</p>
   </section>
 
   <!-- ORGANIZERS -->
   <section class="section organizers" id="organizers" aria-labelledby="org-title">
     <div class="section-head">
       <p class="eyebrow" data-reveal data-i18n="org.eyebrow">Organisateurs</p>
-      <h2 id="org-title" data-reveal style="--d:.1s" data-i18n="org.title">Un show clé en main, taillé pour votre scène.</h2>
+      <h2 id="org-title" data-reveal style="--d:.1s" data-i18n="org.title">Vous organisez ? On arrive.</h2>
     </div>
     <div class="cards">
       <article class="card" data-reveal>
-        <img src="assets/img/g12-m.jpg" width="1280" height="853" alt="" loading="lazy">
+        <img src="assets/img/card-festival-m.jpg" width="1280" height="853" alt="" loading="lazy">
         <div class="card-body">
-          <span class="num">01</span>
           <h3 data-i18n="org.c1.t">Festivals</h3>
-          <p data-i18n="org.c1.p">Un set taillé pour les grandes scènes et les foules venues pour transpirer.</p>
+          <p data-i18n="org.c1.p">Grande scène, gros son : le set est fait pour retourner une foule de festival.</p>
         </div>
       </article>
       <article class="card" data-reveal style="--d:.12s">
-        <img src="assets/img/g10-m.jpg" width="1280" height="853" alt="" loading="lazy">
+        <img src="assets/img/card-club-m.jpg" width="1280" height="853" alt="" loading="lazy">
         <div class="card-body">
-          <span class="num">02</span>
-          <h3 data-i18n="org.c2.t">Salles &amp; clubs</h3>
-          <p data-i18n="org.c2.p">L'intensité d'un concert de Rage Against the Machine, au plus près du public.</p>
+          <h3 data-i18n="org.c2.t">Salles &amp; bars</h3>
+          <p data-i18n="org.c2.p">Collés au public, sans barrière : l'énergie brute d'un concert de Rage.</p>
         </div>
       </article>
       <article class="card" data-reveal style="--d:.24s">
-        <img src="assets/img/g13-m.jpg" width="1280" height="853" alt="" loading="lazy">
+        <img src="assets/img/card-private-m.jpg" width="1280" height="853" alt="" loading="lazy">
         <div class="card-body">
-          <span class="num">03</span>
           <h3 data-i18n="org.c3.t">Événements privés</h3>
-          <p data-i18n="org.c3.p">Fêtes, soirées d'entreprise, anniversaires : on apporte la rage, vous gardez les souvenirs.</p>
+          <p data-i18n="org.c3.p">Anniversaire, soirée d'entreprise, fête de village : on vient aussi jouer chez vous.</p>
         </div>
       </article>
     </div>
     <ul class="perks">
       <li data-reveal data-i18n="org.p1">Un répertoire 100 % Rage Against the Machine</li>
-      <li data-reveal style="--d:.08s" data-i18n="org.p2">Une formation complète : chant, guitare, basse, batterie</li>
-      <li data-reveal style="--d:.16s" data-i18n="org.p3">Fiche technique et plan de scène envoyés sur demande</li>
-      <li data-reveal style="--d:.24s" data-i18n="org.p4">Un groupe réactif, du premier contact au dernier rappel</li>
+      <li data-reveal style="--d:.08s" data-i18n="org.p2">Chant, guitare, basse, batterie et chœurs : la formation au complet</li>
+      <li data-reveal style="--d:.16s" data-i18n="org.p3">Fiche technique et plan de scène prêts à l'envoi</li>
+      <li data-reveal style="--d:.24s" data-i18n="org.p4">Pas d'ampli guitare à prévoir : la guitare passe en direct dans la façade</li>
     </ul>
   </section>
+
+  <div class="band band-dark" aria-hidden="true" data-band="-1">
+    <div class="band-track">GUERRILLA RADIO <i class="star"></i> BOMBTRACK <i class="star"></i> BULLS ON PARADE <i class="star"></i> TESTIFY <i class="star"></i> KILLING IN THE NAME <i class="star"></i> WAKE UP <i class="star"></i> FREEDOM <i class="star"></i> KNOW YOUR ENEMY <i class="star"></i> GUERRILLA RADIO <i class="star"></i> BOMBTRACK <i class="star"></i> BULLS ON PARADE <i class="star"></i> TESTIFY <i class="star"></i> KILLING IN THE NAME <i class="star"></i> WAKE UP <i class="star"></i></div>
+  </div>
 
   <!-- BOOKING -->
   <section class="booking" id="booking" aria-labelledby="booking-title">
     <div class="booking-bg" aria-hidden="true">
-      <img src="assets/img/booking-l.jpg" srcset="assets/img/booking-m.jpg 1280w, assets/img/booking-l.jpg 2048w" sizes="100vw" width="2048" height="1365" alt="" loading="lazy" data-parallax>
+      <img src="assets/img/booking-l.jpg" srcset="assets/img/booking-m.jpg 1280w, assets/img/booking-l.jpg 1552w" sizes="100vw" width="1552" height="1034" alt="" loading="lazy" data-parallax>
     </div>
     <div class="booking-inner">
       <div class="booking-copy">
         <p class="eyebrow" data-reveal data-i18n="book.eyebrow">Booking</p>
-        <h2 id="booking-title" data-reveal style="--d:.1s" data-i18n="book.title">Faites trembler votre scène.</h2>
-        <p class="lead" data-reveal style="--d:.2s" data-i18n="book.lead">Festival, salle, événement privé : parlez-nous de votre date, on vous répond rapidement.</p>
+        <h2 id="booking-title" data-reveal style="--d:.1s" data-i18n="book.title">On vient jouer chez vous ?</h2>
+        <p class="lead" data-reveal style="--d:.2s" data-i18n="book.lead">Donnez-nous la date, le lieu et le type d'événement : on revient vers vous rapidement.</p>
         <p class="direct" data-reveal style="--d:.3s">
           <span data-i18n="book.direct">Ou écrivez-nous directement :</span>
           <a class="email-link" href="#"></a>
@@ -259,14 +288,14 @@
           <span data-i18n="form.type">Type d'événement</span>
           <select name="type">
             <option value="festival" data-i18n="form.type.festival">Festival</option>
-            <option value="venue" data-i18n="form.type.venue">Salle / club</option>
+            <option value="venue" data-i18n="form.type.venue">Salle / bar</option>
             <option value="private" data-i18n="form.type.private">Événement privé</option>
             <option value="other" data-i18n="form.type.other">Autre</option>
           </select>
         </label>
         <label class="field">
           <span data-i18n="form.message">Message</span>
-          <textarea name="message" rows="5" data-i18n-placeholder="form.message.ph" placeholder="Parlez-nous de votre événement : jauge, horaires, conditions…"></textarea>
+          <textarea name="message" rows="5" data-i18n-placeholder="form.message.ph" placeholder="Jauge, horaires, durée du set, conditions…"></textarea>
         </label>
         <button class="btn btn-red btn-lg" type="submit" data-i18n="form.submit">Envoyer la demande</button>
         <p class="form-note" data-i18n="form.note">Le bouton ouvre votre messagerie avec la demande pré-remplie.</p>
@@ -277,7 +306,7 @@
 </main>
 
 <footer class="footer">
-  <div class="footer-brand">NO MORE LIES</div>
+  <div class="footer-brand"><i class="star" aria-hidden="true"></i>NO MORE LIES</div>
   <p data-i18n="footer.tribute">Groupe hommage à Rage Against the Machine, non affilié au groupe original.</p>
   <p data-i18n="footer.photos">Photos : live au NeoMetal Fest.</p>
   <p class="copy">© <span id="year"></span> No More Lies</p>
