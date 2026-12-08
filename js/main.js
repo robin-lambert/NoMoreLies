@@ -1,8 +1,8 @@
-/* No More Lies — scroll scenes, reveals, FR/EN, booking form */
+/* No More Lies — scroll scenes, reveals, FR/EN, booking contact */
 
-// ---- Edit these to your real contact details --------------------------
+// ---- Contact details ----------------------------------------------------
 const CONFIG = {
-  email: 'booking@example.com',   // TODO: booking email address
+  email: 'contact.nomoreliesratmtribute@gmail.com',
   socials: {                      // leave empty to hide a link
     Instagram: '',
     Facebook: '',
@@ -14,7 +14,6 @@ const CONFIG = {
 const I18N = {
   fr: {
     'nav.show': 'Le groupe',
-    'nav.guitar': 'Guitare',
     'nav.gallery': 'Photos',
     'nav.setlist': 'Setlist',
     'nav.organizers': 'Organisateurs',
@@ -28,21 +27,15 @@ const I18N = {
     'show.1.r': 'Au chant',
     'show.1.p': 'Le flow, la hargne, les cris : au micro, Alexia porte chaque morceau du premier couplet au dernier refrain.',
     'show.2.r': 'Guitare & chœurs',
-    'show.2.p': "Des riffs qui cognent et des sons qui ne ressemblent même plus à une guitare : tout l'univers de Tom Morello, joué en live.",
+    'show.2.p': "Le son de Tom Morello, c'est tout un arsenal : la Whammy qui envoie les solos hurler une octave plus haut, le kill switch qui hache les notes, les scratchs sur les cordes façon platines de DJ, et des riffs qui cognent comme un marteau. Robin fait sonner tout ça en live.",
     'show.3.r': 'Basse & chœurs',
     'show.3.p': 'Le groove qui fait bouger la fosse. Funk, hip-hop, métal : chez Rage, tout part de la basse.',
     'show.4.r': 'Batterie',
     'show.4.p': 'Une frappe lourde et carrée qui tient tout le groupe. Quand ça accélère, toute la salle suit.',
-    'guitar.eyebrow': 'Gros plan sur la guitare',
-    'guitar.title': 'Six cordes contre la machine',
-    'guitar.p': "Riffs massifs, larsens, effets qui sonnent comme des platines de DJ : Robin s'attaque à tout l'arsenal sonore de Tom Morello. Sur scène, pas une seconde de répit.",
     'alt.voice': 'Alexia au chant',
     'alt.riffs': 'Robin à la guitare',
     'alt.groove': 'Thomas à la basse',
     'alt.drums': 'Anthony à la batterie',
-    'alt.robin1': 'Robin à la guitare sous les projecteurs rouges',
-    'alt.robin2': 'Alexia et Robin face à face sur scène',
-    'alt.robin3': 'Le groupe en noir et blanc, le public au premier rang',
     'alt.crowd': 'Alexia face à une fosse déchaînée',
     'crowd.pre': 'Et dans la fosse ?',
     'crowd.t1': 'Ça pogote, ça saute,',
@@ -66,35 +59,15 @@ const I18N = {
     'org.p4': "Pas d'ampli guitare à prévoir : la guitare passe en direct dans la façade",
     'book.eyebrow': 'Booking',
     'book.title': 'On vient jouer chez vous ?',
-    'book.lead': "Donnez-nous la date, le lieu et le type d'événement : on revient vers vous rapidement.",
-    'book.direct': 'Ou écrivez-nous directement :',
-    'form.name': 'Nom',
-    'form.email': 'Email',
-    'form.date': "Date de l'événement",
-    'form.place': 'Ville / lieu',
-    'form.type': "Type d'événement",
-    'form.type.festival': 'Festival',
-    'form.type.venue': 'Salle / bar',
-    'form.type.private': 'Événement privé',
-    'form.type.other': 'Autre',
-    'form.message': 'Message',
-    'form.message.ph': 'Jauge, horaires, durée du set, conditions…',
-    'form.submit': 'Envoyer la demande',
-    'form.note': 'Le bouton ouvre votre messagerie avec la demande pré-remplie.',
-    'form.error': "Merci d'indiquer votre nom et un email valide.",
+    'book.lead': "Écrivez-nous avec la date, le lieu et le type d'événement : on revient vers vous rapidement.",
+    'book.cta': 'Écrire au groupe',
     'mail.subject': 'Demande de booking',
-    'mail.intro': 'Salut No More Lies,',
-    'mail.date': 'Date',
-    'mail.place': 'Lieu',
-    'mail.type': 'Type',
-    'mail.from': 'Contact',
     'footer.tribute': 'Groupe hommage à Rage Against the Machine, non affilié au groupe original.',
     'footer.photos': 'Photos : live au NeoMetal Fest.',
     'meta.description': "No More Lies, tribute à Rage Against the Machine. Vivez l'expérience RATM en live. Booking : festivals, salles et événements privés.",
   },
   en: {
     'nav.show': 'The band',
-    'nav.guitar': 'Guitar',
     'nav.gallery': 'Photos',
     'nav.setlist': 'Setlist',
     'nav.organizers': 'Promoters',
@@ -108,21 +81,15 @@ const I18N = {
     'show.1.r': 'Vocals',
     'show.1.p': 'The flow, the fury, the screams: on the mic, Alexia carries every song from the first verse to the last chorus.',
     'show.2.r': 'Guitar & backing vocals',
-    'show.2.p': "Riffs that hit hard and sounds that don't even sound like a guitar anymore: Tom Morello's whole universe, played live.",
+    'show.2.p': "Tom Morello's sound is a whole arsenal: the Whammy sending solos screaming an octave up, the kill switch chopping notes to pieces, DJ-style scratching on the strings, and riffs that hit like a hammer. Robin brings all of it to life on stage.",
     'show.3.r': 'Bass & backing vocals',
     'show.3.p': 'The groove that gets the pit moving. Funk, hip-hop, metal: with Rage, it all starts with the bass.',
     'show.4.r': 'Drums',
     'show.4.p': 'Heavy, tight drumming that holds the whole band together. When it speeds up, the whole room follows.',
-    'guitar.eyebrow': 'Guitar close-up',
-    'guitar.title': 'Six strings against the machine',
-    'guitar.p': "Massive riffs, feedback, effects that sound like DJ turntables: Robin takes on Tom Morello's whole sonic arsenal. On stage, not a second to breathe.",
     'alt.voice': 'Alexia on vocals',
     'alt.riffs': 'Robin on guitar',
     'alt.groove': 'Thomas on bass',
     'alt.drums': 'Anthony on drums',
-    'alt.robin1': 'Robin on guitar under red stage lights',
-    'alt.robin2': 'Alexia and Robin face to face on stage',
-    'alt.robin3': 'The band in black and white, the crowd in front',
     'alt.crowd': 'Alexia facing a wild pit',
     'crowd.pre': 'And in the pit?',
     'crowd.t1': 'Moshing, jumping,',
@@ -146,28 +113,9 @@ const I18N = {
     'org.p4': 'No guitar amp needed: the guitar goes straight into the PA',
     'book.eyebrow': 'Booking',
     'book.title': 'Want us on your stage?',
-    'book.lead': "Send us the date, the venue and the type of event, and we'll get back to you fast.",
-    'book.direct': 'Or email us directly:',
-    'form.name': 'Name',
-    'form.email': 'Email',
-    'form.date': 'Event date',
-    'form.place': 'City / venue',
-    'form.type': 'Event type',
-    'form.type.festival': 'Festival',
-    'form.type.venue': 'Venue / bar',
-    'form.type.private': 'Private event',
-    'form.type.other': 'Other',
-    'form.message': 'Message',
-    'form.message.ph': 'Capacity, schedule, set length, terms…',
-    'form.submit': 'Send request',
-    'form.note': 'The button opens your email app with the request pre-filled.',
-    'form.error': 'Please enter your name and a valid email.',
+    'book.lead': "Email us with the date, the venue and the type of event, and we'll get back to you fast.",
+    'book.cta': 'Email the band',
     'mail.subject': 'Booking request',
-    'mail.intro': 'Hi No More Lies,',
-    'mail.date': 'Date',
-    'mail.place': 'Place',
-    'mail.type': 'Type',
-    'mail.from': 'Contact',
     'footer.tribute': 'A tribute to Rage Against the Machine, not affiliated with the original band.',
     'footer.photos': 'Photos: live at NeoMetal Fest.',
     'meta.description': 'No More Lies, a Rage Against the Machine tribute. Live the RATM experience. Booking: festivals, venues and private events.',
@@ -209,6 +157,7 @@ function applyLang(next) {
   $('meta[name="description"]').content = t('meta.description');
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   try { localStorage.setItem('nml-lang', lang); } catch {}
+  updateMailSubject();
   requestTick();
 }
 
@@ -312,18 +261,6 @@ function setupScenes() {
     });
   });
 
-  // Guitar photos drift at different speeds
-  $$('[data-speed]').forEach(el => {
-    const speed = Number(el.dataset.speed) || 0;
-    scenes.push(() => {
-      if (matchMedia('(max-width: 760px)').matches) { el.style.setProperty('--sy', '0px'); return; }
-      const r = el.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > innerHeight + 200) return;
-      const offset = r.top + r.height / 2 - innerHeight / 2;
-      el.style.setProperty('--sy', `${(offset * speed).toFixed(1)}px`);
-    });
-  });
-
   const nav = $('#nav');
   scenes.push(() => nav.classList.toggle('scrolled', scrollY > 20));
 }
@@ -368,9 +305,7 @@ function setupLightbox() {
 
 /* ---------------- Contact ---------------- */
 function setupContact() {
-  const link = $('.email-link');
-  link.href = `mailto:${CONFIG.email}`;
-  link.textContent = CONFIG.email;
+  $('.email-link').href = `mailto:${CONFIG.email}`;
 
   const ul = $('.socials');
   Object.entries(CONFIG.socials).forEach(([name, url]) => {
@@ -380,27 +315,12 @@ function setupContact() {
     a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = name;
     li.append(a); ul.append(li);
   });
+}
 
-  const form = $('#booking-form');
-  const err = $('.form-error', form);
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const d = Object.fromEntries(new FormData(form));
-    const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email || '');
-    if (!d.name?.trim() || !okEmail) { err.hidden = false; return; }
-    err.hidden = true;
-    const typeLabel = t(`form.type.${d.type}`);
-    const subject = [t('mail.subject'), typeLabel, d.date, d.place].filter(Boolean).join(' · ');
-    const body = [
-      t('mail.intro'), '',
-      d.message?.trim() || '', '',
-      `${t('mail.type')} : ${typeLabel}`,
-      d.date ? `${t('mail.date')} : ${d.date}` : '',
-      d.place ? `${t('mail.place')} : ${d.place}` : '',
-      `${t('mail.from')} : ${d.name} <${d.email}>`,
-    ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
-    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
+// The big button opens the mail app with a subject in the visitor's language
+function updateMailSubject() {
+  const btn = $('.mail-btn');
+  if (btn) btn.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(t('mail.subject'))}`;
 }
 
 /* ---------------- Boot ---------------- */
